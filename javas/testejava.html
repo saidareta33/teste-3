@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Site</title>
+    <link rel="stylesheet" href="testejava.css">
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>Site Moderno</h1>
+
+        <p>Digite seu nome:</p>
+
+        <input type="text" id="nome" placeholder="Seu nome">
+
+        <input type="password" id="senha" placeholder="Senha">
+
+        <button onclick="login()">Confirmar</button>
+
+        <p id="mensagem"></p>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+
+    <script>
+        function login() {
+
+            let nome = document.getElementById("nome").value;
+            let senha = document.getElementById("senha").value;
+
+            let mensagem = document.getElementById("mensagem");
+
+            let progressContainer = document.querySelector(".progress-container");
+
+            let progressBar = document.getElementById("progressBar");
+
+            if (nome === "Arthur ADM" && senha === "2905") {
+
+                mensagem.style.color = "#00ffcc";
+                mensagem.innerText = "Entrando...";
+
+                progressContainer.style.display = "block";
+
+                let largura = 0;
+
+                let carregando = setInterval(() => {
+
+                    if (largura >= 100) {
+
+                        clearInterval(carregando);
+
+                        // REDIRECIONA PARA A PÁGINA
+                        window.location.href = "pagina1.html";
+
+                    } else {
+
+                        largura++;
+
+                        progressBar.style.width = largura + "%";
+                    }
+
+                }, 15);
+
+            } else {
+
+                mensagem.style.color = "#ff6b6b";
+
+                mensagem.innerText = "Nome ou senha incorretos.";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
